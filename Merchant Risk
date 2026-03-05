@@ -1,0 +1,281 @@
+import { useState } from "react";
+
+const risks = [
+  {
+    id: "stakeholder",
+    icon: "👤",
+    title: "Stakeholder Risk",
+    subtitle: "Leadership & Champion Changes",
+    color: "#E31C79",
+    lightColor: "#fce8f2",
+    borderColor: "#E31C79",
+    causes: [
+      { label: "Economic Impact: Layoffs & Restructuring", desc: "The champions who built the business case, understood the urgency, and signed the contract may no longer be with the company." },
+      { label: "Economic Impact: Shifting Priorities", desc: "Surviving leadership may be focused on stabilization — new budget scrutiny, headcount constraints, or strategic pivots can push Signifyd down the list." },
+      { label: "Organizational Change: New Leadership", desc: "Internal promotions or external hires bring in decision-makers who weren't part of the original engagement. Without the same context or conviction, buy-in has to be rebuilt from scratch." },
+    ],
+    impact: "The project loses its internal champion. Without someone who owns the outcome, urgency erodes and Go Live becomes aspirational rather than committed.",
+    signal: "New name appears on invites. Original sponsor goes quiet. Stakeholder asks to revisit the business case or scope.",
+    action: "Re-sell the value. Treat every new stakeholder as a new champion to earn — walk them through the business case, the contract context, and what's at stake for their business.",
+    timing: "At the first sign of a roster change — before the new stakeholder builds other commitments.",
+  },
+  {
+    id: "resources",
+    icon: "🔧",
+    title: "Technical Resource Risk",
+    subtitle: "Capacity, Context & Competing Demands",
+    color: "#EAAA00",
+    lightColor: "#fdf7e3",
+    borderColor: "#EAAA00",
+    causes: [
+      { label: "Disconnected from the Business Case", desc: "Technical teams assigned after the sale often weren't in the room when priorities were set. They're executing a ticket, not championing an outcome." },
+      { label: "Competing Project Priorities", desc: "Engineering bandwidth is finite. Economic pressures can shift internal roadmaps, pushing Signifyd integration behind higher-visibility initiatives." },
+      { label: "Holiday & Code Freezes", desc: "Seasonal freezes and end-of-year slowdowns are predictable — but if not planned for early, they become silent timeline killers." },
+      { label: "Data & Domain Knowledge Gaps", desc: "Integrating Signifyd requires understanding the merchant's source data. If the right SMEs aren't engaged early, discoveries mid-integration cause costly delays." },
+    ],
+    impact: "Implementation stalls without drama — tasks slip, timelines extend, and no single person is accountable for re-starting momentum.",
+    signal: "Tasks going past due with no update. Vague answers on timelines. Engineers missing calls or deprioritizing Signifyd tickets.",
+    action: "Ensure stakeholders actively communicate priority to their technical teams. Surface freeze windows early and plan around them. Identify data SMEs before integration begins.",
+    timing: "During kickoff — not after the first missed milestone.",
+  },
+  {
+    id: "timeline",
+    icon: "📅",
+    title: "Timeline Risk",
+    subtitle: "Go Live Commitment & Follow-Through",
+    color: "#00A3E0",
+    lightColor: "#e3f5fd",
+    borderColor: "#00A3E0",
+    causes: [
+      { label: "Soft Go Live Commitment", desc: "A date discussed during pre-sales is often aspirational. Without a formal re-commitment post-contract, it becomes a suggestion rather than a shared deadline." },
+      { label: "Repeated Date Slippage", desc: "Each push of the Go Live date reduces the urgency and credibility of the next one. A pattern of delays signals deeper prioritization issues, not just scheduling conflicts." },
+      { label: "Task Delays & Slow Engagement", desc: "When merchants miss their own milestones — completing configurations, providing test data, looping in the right resources — the timeline compresses from their side, not ours." },
+      { label: "Unclear Internal Ownership", desc: "Without a named owner accountable to the Go Live date on the merchant's side, no one feels the pressure — and no one escalates when things slip." },
+    ],
+    impact: "A delayed Go Live is lost value for the merchant and lost revenue for Signifyd. The longer it takes, the harder it becomes to re-establish urgency.",
+    signal: "Go Live date moves more than once. Merchant tasks routinely missed or handed off. No urgency when rescheduling. Calls hard to get on the calendar.",
+    action: "Establish a formal Go Live commitment with joint accountability. Review task ownership regularly. Escalate delays early — a slipping task is an early warning, not just an inconvenience.",
+    timing: "At contract signature — then reinforced at every milestone checkpoint.",
+  },
+];
+
+export default function OnboardingRiskTable() {
+  const [activeRisk, setActiveRisk] = useState(null);
+
+  return (
+    <div style={{
+      fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif",
+      background: "#003459",
+      minHeight: "100vh",
+      padding: "40px 24px",
+      color: "#fff",
+    }}>
+      {/* Header */}
+      <div style={{ textAlign: "center", marginBottom: "40px" }}>
+        <div style={{
+          display: "inline-block",
+          background: "#00A3E0",
+          color: "#003459",
+          fontWeight: 700,
+          fontSize: "11px",
+          letterSpacing: "2px",
+          textTransform: "uppercase",
+          padding: "6px 16px",
+          borderRadius: "2px",
+          marginBottom: "16px",
+        }}>
+          Merchant Onboarding
+        </div>
+        <h1 style={{
+          fontSize: "clamp(24px, 4vw, 36px)",
+          fontWeight: 700,
+          margin: "0 0 12px",
+          lineHeight: 1.2,
+          color: "#fff",
+        }}>
+          Why Early Engagement Wins
+        </h1>
+        <p style={{
+          color: "#9FADBF",
+          fontSize: "16px",
+          maxWidth: "560px",
+          margin: "0 auto",
+          lineHeight: 1.6,
+        }}>
+          Three risks that quietly derail Go Live — and why acting early, before they become red flags, is the difference between a launch and a delay.
+        </p>
+      </div>
+
+      {/* Risk Cards */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+        gap: "20px",
+        maxWidth: "1100px",
+        margin: "0 auto 40px",
+      }}>
+        {risks.map((risk) => (
+          <div
+            key={risk.id}
+            onClick={() => setActiveRisk(activeRisk === risk.id ? null : risk.id)}
+            style={{
+              background: activeRisk === risk.id ? "#002540" : "#002540",
+              border: `2px solid ${activeRisk === risk.id ? risk.color : "rgba(255,255,255,0.08)"}`,
+              borderRadius: "8px",
+              padding: "28px 24px",
+              cursor: "pointer",
+              transition: "all 0.2s ease",
+              position: "relative",
+              overflow: "hidden",
+            }}
+          >
+            {/* Accent bar */}
+            <div style={{
+              position: "absolute",
+              top: 0, left: 0, right: 0,
+              height: "4px",
+              background: risk.color,
+            }} />
+
+            <div style={{ fontSize: "32px", marginBottom: "12px" }}>{risk.icon}</div>
+            <div style={{
+              fontSize: "11px",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "1.5px",
+              color: risk.color,
+              marginBottom: "6px",
+            }}>
+              {risk.subtitle}
+            </div>
+            <h2 style={{
+              fontSize: "20px",
+              fontWeight: 700,
+              color: "#fff",
+              margin: "0 0 16px",
+            }}>
+              {risk.title}
+            </h2>
+
+            {/* Causes */}
+            <div style={{ marginBottom: "20px" }}>
+              {risk.causes.map((cause, i) => (
+                <div key={i} style={{
+                  display: "flex",
+                  gap: "10px",
+                  marginBottom: "10px",
+                  alignItems: "flex-start",
+                }}>
+                  <div style={{
+                    width: "6px",
+                    height: "6px",
+                    borderRadius: "50%",
+                    background: risk.color,
+                    marginTop: "6px",
+                    flexShrink: 0,
+                  }} />
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: "14px", color: "#fff", marginBottom: "2px" }}>
+                      {cause.label}
+                    </div>
+                    <div style={{ fontSize: "13px", color: "#9FADBF", lineHeight: 1.5 }}>
+                      {cause.desc}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Expand indicator */}
+            <div style={{
+              fontSize: "12px",
+              color: risk.color,
+              fontWeight: 600,
+              letterSpacing: "0.5px",
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+            }}>
+              {activeRisk === risk.id ? "▲ Hide detail" : "▼ See signals & actions"}
+            </div>
+
+            {/* Expanded detail */}
+            {activeRisk === risk.id && (
+              <div style={{
+                marginTop: "20px",
+                borderTop: `1px solid rgba(255,255,255,0.08)`,
+                paddingTop: "20px",
+              }}>
+                <DetailRow label="Impact" value={risk.impact} color={risk.color} />
+                <DetailRow label="Yellow Flag Signals" value={risk.signal} color={risk.color} />
+                <DetailRow label="Our Move" value={risk.action} color={risk.color} />
+                <DetailRow label="When to Act" value={risk.timing} color={risk.color} isLast />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Bottom principle */}
+      <div style={{
+        maxWidth: "1100px",
+        margin: "0 auto",
+        background: "rgba(0,163,224,0.08)",
+        border: "1px solid rgba(0,163,224,0.25)",
+        borderLeft: "4px solid #00A3E0",
+        borderRadius: "6px",
+        padding: "20px 24px",
+        display: "flex",
+        gap: "16px",
+        alignItems: "flex-start",
+      }}>
+        <div style={{ fontSize: "24px", flexShrink: 0 }}>🚦</div>
+        <div>
+          <div style={{
+            fontWeight: 700,
+            fontSize: "15px",
+            color: "#00A3E0",
+            textTransform: "uppercase",
+            letterSpacing: "1px",
+            marginBottom: "6px",
+          }}>
+            The Yellow Flag Principle
+          </div>
+          <p style={{ margin: 0, color: "#9FADBF", fontSize: "15px", lineHeight: 1.6 }}>
+            These risks aren't always red flags — but they don't need to be. <strong style={{ color: "#fff" }}>The earlier we engage at the first sign of drift, the more we can influence the outcome.</strong> Don't wait for a missed Go Live. Act on yellow flags before they turn red.
+          </p>
+        </div>
+      </div>
+
+      {/* Footer note */}
+      <p style={{
+        textAlign: "center",
+        color: "#63758F",
+        fontSize: "13px",
+        marginTop: "32px",
+      }}>
+        Click any risk card to expand signals and recommended actions
+      </p>
+    </div>
+  );
+}
+
+function DetailRow({ label, value, color, isLast }) {
+  return (
+    <div style={{ marginBottom: isLast ? 0 : "16px" }}>
+      <div style={{
+        fontSize: "11px",
+        fontWeight: 700,
+        textTransform: "uppercase",
+        letterSpacing: "1px",
+        color: color,
+        marginBottom: "4px",
+      }}>
+        {label}
+      </div>
+      <div style={{ fontSize: "14px", color: "#c8d4e0", lineHeight: 1.55 }}>
+        {value}
+      </div>
+    </div>
+  );
+}
